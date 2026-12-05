@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Campus Voices Liberia (CVL) is a youth-focused educational media initiative using journalism to educate young people and strengthen school Press Clubs in Liberia.">
+  <title>Campus Voices Liberia | Youth Voices. Journalism. Education.</title>
+  <style>
+    :root {
+      --navy: #102746;
+      --blue: #1756a9;
+      --sky: #eaf3ff;
+      --gold: #f3bd45;
+      --ink: #1d2939;
+      --muted: #5d6b7c;
+      --white: #ffffff;
+      --line: #e4eaf1;
+      --soft: #f7f9fc;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; color: var(--ink); line-height: 1.65; background: var(--white); }
+    a { color: inherit; }
+    .topbar { background: var(--navy); color: #fff; padding: 9px 5%; font-size: .88rem; text-align: center; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line); backdrop-filter: blur(8px); }
+    .nav { max-width: 1120px; margin: auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; color: var(--navy); }
+    .logo { width: 47px; height: 47px; border-radius: 12px; display: grid; place-items: center; background: var(--navy); color: var(--gold); font-size: 1.03rem; letter-spacing: -1px; border: 2px solid var(--gold); }
+    .brand small { display: block; font-weight: 600; color: var(--muted); font-size: .72rem; letter-spacing: .04em; }
+    nav { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; }
+    nav a { text-decoration: none; font-size: .92rem; font-weight: 700; color: #334155; }
+    nav a:hover { color: var(--blue); }
+    .nav-cta, .button { display: inline-block; background: var(--blue); color: white; border-radius: 9px; padding: 11px 17px; text-decoration: none; font-weight: 700; border: 0; }
+    .hero { background: linear-gradient(120deg, #102746 0%, #164f95 72%, #1b65ad 100%); color: white; overflow: hidden; }
+    .hero-inner { max-width: 1120px; margin: auto; padding: 82px 24px 86px; display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: 50px; }
+    .eyebrow { color: var(--gold); font-weight: 800; text-transform: uppercase; letter-spacing: .13em; font-size: .78rem; }
+    h1 { font-size: clamp(2.5rem, 5.2vw, 4.5rem); line-height: 1.06; letter-spacing: -.04em; margin: 15px 0 22px; }
+    .hero p { max-width: 650px; font-size: 1.12rem; color: #e4edfa; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button.gold { background: var(--gold); color: var(--navy); }
+    .button.outline { background: transparent; border: 1px solid #c6d7ed; }
+    .hero-art { display: grid; place-items: center; min-height: 290px; }
+    .orbit { width: min(300px, 75vw); aspect-ratio: 1; border: 1px solid rgba(255,255,255,.3); border-radius: 50%; display: grid; place-items: center; position: relative; }
+    .orbit:before, .orbit:after { content: ""; position: absolute; border: 1px solid rgba(255,255,255,.22); border-radius: 50%; inset: 22px; }
+    .orbit:after { inset: 45px; }
+    .big-cvl { width: 170px; height: 170px; background: var(--gold); color: var(--navy); display: grid; place-items: center; border-radius: 32px; font-size: 3.4rem; font-weight: 900; letter-spacing: -7px; transform: rotate(-5deg); box-shadow: 0 20px 55px rgba(0,0,0,.22); z-index: 1; }
+    .float-label { position: absolute; z-index: 2; background: white; color: var(--navy); border-radius: 9px; padding: 9px 13px; font-size: .8rem; font-weight: 800; box-shadow: 0 8px 22px rgba(0,0,0,.14); }
+    .float-label.one { top: 24px; right: -8px; }
+    .float-label.two { bottom: 24px; left: -8px; }
+    section { padding: 76px 24px; }
+    .container { max-width: 1060px; margin: auto; }
+    .section-head { max-width: 720px; margin-bottom: 34px; }
+    .section-head.center { text-align: center; margin-left: auto; margin-right: auto; }
+    .kicker { color: var(--blue); font-weight: 800; text-transform: uppercase; font-size: .78rem; letter-spacing: .13em; }
+    h2 { font-size: clamp(1.8rem, 3vw, 2.7rem); line-height: 1.16; color: var(--navy); letter-spacing: -.025em; margin: 9px 0 14px; }
+    .lead { color: var(--muted); font-size: 1.06rem; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { border: 1px solid var(--line); border-radius: 15px; padding: 25px; background: white; }
+    .card-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 12px; background: var(--sky); font-size: 1.4rem; }
+    .card h3 { color: var(--navy); margin: 17px 0 8px; font-size: 1.15rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .96rem; }
+    .about { background: var(--soft); }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 55px; align-items: start; }
+    .statement { padding: 25px 0; border-bottom: 1px solid var(--line); }
+    .statement:last-child { border-bottom: 0; }
+    .statement h3 { color: var(--navy); margin: 0 0 7px; }
+    .statement p { color: var(--muted); margin: 0; }
+    .values { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+    .pill { background: #eaf3ff; color: #174a87; border-radius: 100px; padding: 7px 12px; font-size: .86rem; font-weight: 700; }
+    .callout { background: var(--navy); color: white; border-radius: 18px; padding: 34px; display: grid; grid-template-columns: 1fr auto; gap: 25px; align-items: center; }
+    .callout h2 { color: white; margin-top: 0; }
+    .callout p { color: #d9e4f3; margin-bottom: 0; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+    .contact-panel { background: var(--soft); border-radius: 15px; padding: 27px; }
+    .contact-panel h3 { margin-top: 0; color: var(--navy); }
+    .contact-panel p { color: var(--muted); }
+    .contact-panel a { color: var(--blue); font-weight: 700; }
+    .note { font-size: .86rem; color: var(--muted); }
+    footer { background: #0b1c32; color: #d7e0ec; padding: 28px 24px; }
+    .footer-inner { max-width: 1060px; margin: auto; display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; font-size: .88rem; }
+    footer strong { color: white; }
+    @media (max-width: 760px) {
+      .nav { align-items: flex-start; flex-direction: column; }
+      nav { gap: 13px; }
+      .nav-cta { display: none; }
+      .hero-inner, .two-col, .contact-grid { grid-template-columns: 1fr; }
+      .hero-inner { padding-top: 58px; gap: 22px; }
+      .hero-art { min-height: 245px; }
+      .orbit { width: 235px; }
+      .big-cvl { width: 135px; height: 135px; font-size: 2.7rem; }
+      .cards { grid-template-columns: 1fr; }
+      section { padding: 58px 20px; }
+      .callout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">A youth-focused educational media initiative in Liberia</div>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#home" aria-label="Campus Voices Liberia home">
+        <span class="logo">CVL</span>
+        <span>Campus Voices Liberia<small>YOUTH VOICES. JOURNALISM. EDUCATION.</small></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#mission">Vision & Mission</a>
+        <a href="#programmes">Our Focus</a>
+        <a href="#get-involved">Get Involved</a>
+      </nav>
+      <a class="nav-cta" href="#get-involved">Join the Movement</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div>
+          <div class="eyebrow">A platform for youthful initiatives through journalism</div>
+          <h1>Young voices.<br>Stronger schools.<br>Better-informed futures.</h1>
+          <p>Campus Voices Liberia is a youth-focused educational media initiative working to educate young people through journalism and help school Press Clubs learn, grow, and make their voices heard.</p>
+          <div class="hero-actions">
+            <a class="button gold" href="#about">Discover CVL</a>
+            <a class="button outline" href="#get-involved">Get Involved</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="CVL initials">
+          <div class="orbit">
+            <span class="float-label one">YOUTH EMPOWERMENT</span>
+            <div class="big-cvl">CVL</div>
+            <span class="float-label two">JOURNALISM & LEARNING</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Who we are</div>
+          <h2>Helping young people find their voice and use it responsibly.</h2>
+          <p class="lead">Campus Voices Liberia (CVL) is being developed as a platform where young people—especially high school students—can learn about journalism, discuss educational issues, and build their communication skills.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🎙️</div>
+            <h3>A platform for youth voices</h3>
+            <p>Encouraging young people to share ideas, discuss issues that affect them, and take part in constructive conversations.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">📰</div>
+            <h3>Learning journalism</h3>
+            <p>Promoting accuracy, fairness, fact-checking, responsible reporting, and clear communication.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🏫</div>
+            <h3>Stronger school Press Clubs</h3>
+            <p>Supporting students and school Press Clubs through learning opportunities, practical guidance, and collaboration.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="mission">
+      <div class="container two-col">
+        <div>
+          <div class="kicker">Our direction</div>
+          <h2>A clear purpose. A steady start. A lasting impact.</h2>
+          <p class="lead">We believe young people deserve opportunities to learn, ask questions, think critically, and communicate responsibly.</p>
+          <div class="values">
+            <span class="pill">Education</span><span class="pill">Accuracy</span><span class="pill">Fairness</span><span class="pill">Youth Leadership</span><span class="pill">Teamwork</span>
+          </div>
+        </div>
+        <div>
+          <div class="statement">
+            <h3>Our Vision</h3>
+            <p>To see informed, confident, and responsible young people across Liberia using journalism and communication to contribute positively to their schools and communities.</p>
+          </div>
+          <div class="statement">
+            <h3>Our Mission</h3>
+            <p>To educate and empower young people through journalism, strengthen school Press Clubs, promote responsible media practices, and create opportunities for students to learn, collaborate, and express their ideas.</p>
+          </div>
+          <div class="statement">
+            <h3>Our Motto</h3>
+            <p><strong>A platform for Youthful Initiatives through journalism.</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="programmes">
+      <div class="container">
+        <div class="section-head center">
+          <div class="kicker">What we are working towards</div>
+          <h2>Learning, conversation, and practical support.</h2>
+          <p class="lead">Our activities will grow step by step as we prepare our team, connect with schools, and identify the right trainers and resources.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">💬</div>
+            <h3>Talk shows & discussions</h3>
+            <p>Conversations about high school journalism, student experiences, education, and issues important to young people.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🎓</div>
+            <h3>Press Club learning</h3>
+            <p>Plans for practical sessions on reporting, interviewing, fact-checking, writing, and recording with available devices.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">🤝</div>
+            <h3>School partnerships</h3>
+            <p>Building relationships with schools and educators to explore useful, accessible learning opportunities for students.</p>
+          </article>
+        </div>
+        <p class="note" style="text-align:center;margin-top:20px;">CVL is in its preparation and development stage. Activities and dates will be announced when confirmed.</p>
+      </div>
+    </section>
+
+    <section class="about" id="get-involved">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Be part of the journey</div>
+          <h2>Help us build something meaningful for young people.</h2>
+          <p class="lead">We welcome interest from students, school Press Clubs, educators, experienced journalists, volunteers, and potential supporters who believe in youth education and responsible journalism.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-panel">
+            <h3>For students and schools</h3>
+            <p>Would your school Press Club like to learn more about CVL or explore a future collaboration? Reach out through our social media page.</p>
+            <p><strong>Facebook:</strong> <span>[Add your Facebook Page link]</span></p>
+          </div>
+          <div class="contact-panel">
+            <h3>For trainers and supporters</h3>
+            <p>Journalists, trainers, volunteers, and organisations interested in supporting youth learning are invited to connect with us.</p>
+            <p><strong>Email:</strong> <span>[Add an official email address when available]</span></p>
+          </div>
+        </div>
+        <p class="note" style="margin-top:18px;">Before publishing, replace the bracketed contact placeholders with your real page link and contact details. Do not publish private personal information.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="callout">
+          <div>
+            <h2>Start small. Learn together. Grow steadily.</h2>
+            <p>Campus Voices Liberia is building its foundation with a commitment to young people, education, and responsible journalism.</p>
+          </div>
+          <a class="button gold" href="#get-involved">Connect with CVL</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div><strong>Campus Voices Liberia (CVL)</strong><br>A platform for Youthful Initiatives through journalism.</div>
+      <div>© <span id="year">2026</span> Campus Voices Liberia. Built to grow with the initiative.</div>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
